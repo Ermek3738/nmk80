@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>НМК — 80 лет</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C8963E;
+    --gold-light: #E8B96A;
+    --gold-dark: #8B6520;
+    --cream: #FAF6EF;
+    --deep: #1A0F00;
+    --red: #8B1A1A;
+    --red-light: #C0392B;
+    --text: #2C1A00;
+    --muted: #6B5A3E;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(160deg, #1A0F00 0%, #3D1F00 40%, #6B3A00 70%, #8B5A00 100%);
+    overflow: hidden;
+    padding: 60px 20px;
+  }
+
+  .hero-ornament {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(200,150,62,0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(200,150,62,0.12) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .hero-border {
+    position: absolute;
+    top: 20px; left: 20px; right: 20px; bottom: 20px;
+    border: 1px solid rgba(200,150,62,0.3);
+    pointer-events: none;
+  }
+
+  .hero-corner {
+    position: absolute;
+    width: 40px; height: 40px;
+    border-color: var(--gold);
+    border-style: solid;
+  }
+  .hero-corner.tl { top: 12px; left: 12px; border-width: 2px 0 0 2px; }
+  .hero-corner.tr { top: 12px; right: 12px; border-width: 2px 2px 0 0; }
+  .hero-corner.bl { bottom: 12px; left: 12px; border-width: 0 0 2px 2px; }
+  .hero-corner.br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
+
+  .hero-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    border: 1px solid rgba(200,150,62,0.5);
+    padding: 8px 24px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-year {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(80px, 18vw, 200px);
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(200,150,62,0.4);
+    line-height: 0.85;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    white-space: nowrap;
+    opacity: 0.3;
+  }
+
+  .hero-title {
+    position: relative;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 6vw, 72px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-subtitle {
+    position: relative;
+    font-size: clamp(13px, 2.5vw, 18px);
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-divider {
+    width: 80px;
+    height: 1px;
+    background: var(--gold);
+    margin: 20px auto;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .hero-kyrgyz {
+    position: relative;
+    font-size: clamp(14px, 2.5vw, 20px);
+    color: var(--gold-light);
+    font-style: italic;
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: rgba(255,255,255,0.4);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: bob 2s ease infinite;
+  }
+  .hero-scroll::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: rgba(200,150,62,0.4);
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--deep);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    border-bottom: 1px solid rgba(200,150,62,0.2);
+  }
+  nav a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 20px;
+    transition: color 0.2s, background 0.2s;
+    display: block;
+  }
+  nav a:hover { color: var(--gold-light); background: rgba(200,150,62,0.08); }
+
+  /* ── SECTIONS ── */
+  section { padding: 80px 20px; }
+
+  .container { max-width: 960px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 700;
+    color: var(--deep);
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+
+  .gold-line {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin-bottom: 32px;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .about-text p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .about-photo {
+    position: relative;
+  }
+
+  .photo-frame {
+    position: relative;
+    background: #e8e0d0;
+    border-radius: 2px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .photo-frame:hover { transform: scale(1.01); }
+  .photo-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(200,150,62,0.2);
+    z-index: 1;
+  }
+
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .photo-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #e8e0d0 0%, #d4c8b0 100%);
+  }
+
+  .photo-placeholder svg {
+    width: 48px;
+    height: 48px;
+    opacity: 0.4;
+    color: var(--gold-dark);
+  }
+
+  .photo-placeholder p {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  .photo-frame-accent {
+    position: absolute;
+    bottom: -12px;
+    right: -12px;
+    width: 80px;
+    height: 80px;
+    border: 3px solid var(--gold);
+    z-index: -1;
+  }
+
+  /* ── STATS ── */
+  .stats-section {
+    background: linear-gradient(135deg, var(--deep) 0%, #3D1F00 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .stats-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 30% 50%, rgba(200,150,62,0.1) 0%, transparent 60%);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 2px;
+    background: rgba(200,150,62,0.15);
+    border: 1px solid rgba(200,150,62,0.2);
+  }
+
+  .stat-item {
+    padding: 40px 24px;
+    text-align: center;
+    background: rgba(26,15,0,0.8);
+    transition: background 0.3s;
+  }
+  .stat-item:hover { background: rgba(200,150,62,0.08); }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* ── PHOTOS GALLERY ── */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .gallery-item {
+    position: relative;
+    aspect-ratio: 1;
+    background: #e8e0d0;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  .gallery-item:first-child {
+    grid-column: span 2;
+    aspect-ratio: 2/1;
+  }
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+    display: block;
+  }
+  .gallery-item:hover img { transform: scale(1.05); }
+
+  .gallery-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #e8e0d0 0%, #d4c8b0 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-align: center;
+    padding: 12px;
+  }
+
+  .gallery-placeholder svg {
+    width: 32px;
+    height: 32px;
+    opacity: 0.3;
+  }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(26,15,0,0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+  }
+  .gallery-item:hover .gallery-overlay { background: rgba(200,150,62,0.2); }
+
+  /* ── VIDEO ── */
+  .video-section { background: #F5EFE3; }
+
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .video-card {
+    background: #fff;
+    border: 1px solid rgba(200,150,62,0.2);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .video-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(26,15,0,0.12); }
+
+  .video-embed {
+    position: relative;
+    aspect-ratio: 16/9;
+    background: #1A0F00;
+    overflow: hidden;
+  }
+
+  .video-embed iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  .video-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1A0F00 0%, #3D2000 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+
+  .play-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid rgba(200,150,62,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+  }
+  .video-placeholder:hover .play-btn {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+  .play-btn svg { width: 22px; height: 22px; fill: rgba(200,150,62,0.9); margin-left: 4px; }
+  .video-placeholder:hover .play-btn svg { fill: white; }
+
+  .video-placeholder p {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 0 16px;
+  }
+
+  .video-info {
+    padding: 16px 20px;
+  }
+  .video-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--deep);
+    margin-bottom: 6px;
+  }
+  .video-info p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── HOW TO ADD MEDIA ── */
+  .howto {
+    background: #fff8ed;
+    border: 1px dashed rgba(200,150,62,0.4);
+    border-radius: 4px;
+    padding: 24px 28px;
+    margin-top: 24px;
+  }
+  .howto h4 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 12px;
+  }
+  .howto ol {
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+  }
+  .howto code {
+    background: rgba(200,150,62,0.1);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 12px;
+    color: var(--gold-dark);
+    font-family: monospace;
+  }
+
+  /* ── HISTORY ── */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), rgba(200,150,62,0.1));
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateX(-16px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .timeline-item.visible { opacity: 1; transform: none; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -44px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--cream);
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+
+  .timeline-year {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .timeline-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--deep);
+    margin-bottom: 8px;
+  }
+
+  .timeline-item p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* ── MESSAGE ── */
+  .message-section {
+    background: linear-gradient(160deg, #2C1400 0%, #5A2D00 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .message-section::before {
+    content: '"';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 400px;
+    color: rgba(200,150,62,0.05);
+    top: -100px;
+    left: -20px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .message-content {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .message-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 3vw, 28px);
+    font-style: italic;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  .message-author {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .message-author-line {
+    width: 40px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .message-author strong {
+    color: var(--gold-light);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .message-author span {
+    color: rgba(255,255,255,0.5);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep);
+    padding: 48px 20px;
+    text-align: center;
+    border-top: 1px solid rgba(200,150,62,0.2);
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+
+  .footer-sub {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 32px;
+  }
+
+  .footer-contacts {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+
+  .footer-contact-item {
+    text-align: left;
+  }
+
+  .footer-contact-item span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .footer-contact-item p {
+    color: rgba(255,255,255,0.6);
+    font-size: 14px;
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:first-child { grid-column: span 2; }
+    nav a { font-size: 9px; padding: 14px 10px; letter-spacing: 1px; }
+    .footer-contacts { flex-direction: column; align-items: center; }
+    .footer-contact-item { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-ornament"></div>
+  <div class="hero-border"></div>
+  <div class="hero-corner tl"></div>
+  <div class="hero-corner tr"></div>
+  <div class="hero-corner bl"></div>
+  <div class="hero-corner br"></div>
+  <div class="hero-year">80</div>
+
+  <div class="hero-badge">Нарын · Кыргызстан</div>
+
+  <h1 class="hero-title">Нарынский<br>Медицинский<br>Колледж</h1>
+  <p class="hero-subtitle">Нарын Медициналык Колледжи</p>
+  <div class="hero-divider"></div>
+  <p class="hero-kyrgyz">80 жыл — Чеберлик. Кызмат. Салт.</p>
+
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <a href="#about">О нас</a>
+  <a href="#stats">Цифры</a>
+  <a href="#gallery">Фото</a>
+  <a href="#video">Видео</a>
+  <a href="#history">История</a>
+  <a href="#message">Слово</a>
+</nav>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-label">О колледже · Колледж жөнүндө</p>
+        <h2 class="section-title">80 лет<br>служения медицине</h2>
+        <div class="gold-line"></div>
+        <p>Нарынский медицинский колледж — одно из старейших и уважаемых учебных заведений Кыргызстана в области медицинского образования. На протяжении восьми десятилетий мы готовим профессионалов, которые спасают жизни.</p>
+        <p>Нарын медициналык колледжи — Кыргызстандагы медициналык билим берүүнүн эң байыркы жана урматтуу мекемелеринин бири. Сегиз он жыл бою биз жашоону сактаган адистерди даярдап келебиз.</p>
+        <p>Наши выпускники работают в каждом уголке страны — в больницах, клиниках, сельских ФАПах. Мы гордимся каждым из них.</p>
+      </div>
+      <div class="about-photo">
+        <!-- REPLACE: Change src="" to your photo path, e.g. src="college.jpg" -->
+        <div class="photo-frame">
+          <div class="photo-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <p>Добавьте фото колледжа<br><small>src="ваш_файл.jpg"</small></p>
+          </div>
+        </div>
+        <div class="photo-frame-accent"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section" id="stats">
+  <div class="container">
+    <p class="section-label" style="color: var(--gold);">Колледж в цифрах</p>
+    <h2 class="section-title" style="color: #fff; margin-bottom: 40px;">Наши достижения</h2>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number">80</div>
+        <div class="stat-label">Лет истории</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">5000+</div>
+        <div class="stat-label">Выпускников</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">12</div>
+        <div class="stat-label">Специальностей</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Студентов</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <p class="section-label">Фотогалерея · Сүрөт галереясы</p>
+    <h2 class="section-title">Наш колледж</h2>
+    <div class="gold-line"></div>
+
+    <!-- HOW TO ADD PHOTOS -->
+    <div class="howto">
+      <h4>📸 Как добавить фотографии</h4>
+      <ol>
+        <li>Положите фото рядом с этим HTML-файлом</li>
+        <li>Найдите нужный блок <code>&lt;div class="gallery-item"&gt;</code></li>
+        <li>Замените <code>&lt;div class="gallery-placeholder"&gt;</code> на <code>&lt;img src="фото.jpg" alt="описание"&gt;</code></li>
+      </ol>
+    </div>
+
+    <div class="gallery-grid" style="margin-top: 24px;">
+      <!-- PHOTO 1 (wide) — replace with: <img src="photo1.jpg" alt="Колледж"> -->
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          Главное фото колледжа
+        </div>
+        <div class="gallery-overlay"></div>
+      </div>
+      <!-- PHOTO 2 -->
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          Аудитории
+        </div>
+        <div class="gallery-overlay"></div>
+      </div>
+      <!-- PHOTO 3 -->
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          Практика
+        </div>
+        <div class="gallery-overlay"></div>
+      </div>
+      <!-- PHOTO 4 -->
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          Студенты
+        </div>
+        <div class="gallery-overlay"></div>
+      </div>
+      <!-- PHOTO 5 -->
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          Выпускники
+        </div>
+        <div class="gallery-overlay"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="video-section" id="video">
+  <div class="container">
+    <p class="section-label">Видеоматериалы · Видео материалдар</p>
+    <h2 class="section-title">Смотрите и слушайте</h2>
+    <div class="gold-line"></div>
+
+    <!-- HOW TO ADD VIDEO -->
+    <div class="howto">
+      <h4>🎬 Как добавить YouTube-видео</h4>
+      <ol>
+        <li>Откройте видео на YouTube</li>
+        <li>Нажмите «Поделиться» → «Встроить» и скопируйте ссылку вида <code>https://www.youtube.com/embed/XXXXXXXXX</code></li>
+        <li>Найдите нужный видео-блок ниже и замените <code>&lt;div class="video-placeholder"&gt;</code> на <code>&lt;iframe src="ваша_ссылка" allowfullscreen&gt;&lt;/iframe&gt;</code></li>
+      </ol>
+    </div>
+
+    <div class="video-grid">
+      <!-- VIDEO 1 — replace placeholder with iframe -->
+      <div class="video-card">
+        <div class="video-embed">
+          <!-- REPLACE with: <iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe> -->
+          <div class="video-placeholder">
+            <div class="play-btn">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <p>Видео: слово директора</p>
+          </div>
+        </div>
+        <div class="video-info">
+          <h3>Слово директора</h3>
+          <p>Обращение руководства колледжа по случаю 80-летнего юбилея.</p>
+        </div>
+      </div>
+
+      <!-- VIDEO 2 -->
+      <div class="video-card">
+        <div class="video-embed">
+          <div class="video-placeholder">
+            <div class="play-btn">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <p>Видео: история колледжа</p>
+          </div>
+        </div>
+        <div class="video-info">
+          <h3>80 лет истории</h3>
+          <p>Документальный фильм о пути от основания до наших дней.</p>
+        </div>
+      </div>
+
+      <!-- VIDEO 3 -->
+      <div class="video-card">
+        <div class="video-embed">
+          <div class="video-placeholder">
+            <div class="play-btn">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <p>Видео: слово выпускников</p>
+          </div>
+        </div>
+        <div class="video-info">
+          <h3>Голоса выпускников</h3>
+          <p>Наши выпускники вспоминают студенческие годы и делятся успехами.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" style="background: #F5EFE3;">
+  <div class="container">
+    <p class="section-label">История · Тарых</p>
+    <h2 class="section-title">Вехи пути</h2>
+    <div class="gold-line"></div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1944</div>
+        <h3>Основание</h3>
+        <p>Нарынский медицинский колледж открыл свои двери в послевоенные годы, когда республике остро требовались медицинские кадры для работы в отдалённых районах.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1960-е</div>
+        <h3>Расширение специальностей</h3>
+        <p>Колледж расширяет программы подготовки: открываются отделения сестринского дела, акушерства и фармации.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1991</div>
+        <h3>Новая эпоха</h3>
+        <p>После обретения независимости Кыргызстана колледж переходит на национальные стандарты образования, сохраняя высокий уровень подготовки.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2000-е</div>
+        <h3>Модернизация</h3>
+        <p>Внедрение современных учебных программ, симуляционных технологий и обновление материально-технической базы.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2024</div>
+        <h3>80-летний юбилей</h3>
+        <p>Сегодня НМК — современное образовательное учреждение с богатой историей, гордостью Нарынской области и всего Кыргызстана.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MESSAGE -->
+<section class="message-section" id="message">
+  <div class="container">
+    <div class="message-content">
+      <p class="section-label" style="color: var(--gold); text-align: center; margin-bottom: 40px;">Поздравление · Куттуктоо</p>
+      <p class="message-text">
+        «Восемьдесят лет — это не просто цифра. Это тысячи студентов, сотни тысяч пациентов, которым помогли наши выпускники, и бесчисленные часы преданного труда наших преподавателей.
+        <br><br>
+        Сексен жыл — бул сан гана эмес. Бул биздин бүтүрүүчүлөр жардам берген миңдеген студенттер, жүз миңдеген бейтаптар жана мугалимдеримдин эсепсиз эмгек сааттары.»
+      </p>
+      <div class="message-author">
+        <div class="message-author-line"></div>
+        <!-- REPLACE: Change the name and title below -->
+        <strong>Имя Фамилия</strong>
+        <span>Директор колледжа</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">НМК · НМК</div>
+  <p class="footer-sub">Нарынский Медицинский Колледж · 1944–2024</p>
+
+  <div class="footer-contacts">
+    <div class="footer-contact-item">
+      <span>Адрес</span>
+      <p>г. Нарын, Кыргызстан</p>
+    </div>
+    <div class="footer-contact-item">
+      <span>Телефон</span>
+      <!-- REPLACE with actual phone -->
+      <p>+996 (XXX) XXX-XXX</p>
+    </div>
+    <div class="footer-contact-item">
+      <span>Email</span>
+      <!-- REPLACE with actual email -->
+      <p>info@nmk.edu.kg</p>
+    </div>
+  </div>
+
+  <p class="footer-copy">© 2024 Нарынский Медицинский Колледж. Все права защищены.</p>
+</footer>
+
+<script>
+  // Intersection Observer for timeline animation
+  const items = document.querySelectorAll('.timeline-item');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 120);
+      }
+    });
+  }, { threshold: 0.15 });
+  items.forEach(i => obs.observe(i));
+</script>
+
+</body>
+</html>
